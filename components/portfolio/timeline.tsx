@@ -50,9 +50,9 @@ const TimelineItem: FC<{ item: Experience; index: number }> = ({
                 duration: 0.6,
                 delay: index * 0.05 + 0.25 + contentIndex * 0.08,
               }}
-              className="font-normal text-neutral-400 flex gap-3"
+              className="group flex gap-3 font-normal text-neutral-300 transition-all duration-200 hover:translate-x-1 hover:text-white"
             >
-              <span className="mt-2 h-1 w-1 rounded-full bg-coral flex-shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-coral transition-transform group-hover:scale-125" />
               <span>{content}</span>
             </motion.p>
           ))}
@@ -99,7 +99,7 @@ export const Timeline: FC<TimelineProps> = ({ data }) => {
         transition={{ duration: 0.6 }}
         className="text-eyebrow"
       >
-        Experience
+        Education &amp; Hackathon
       </motion.p>
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
@@ -108,7 +108,7 @@ export const Timeline: FC<TimelineProps> = ({ data }) => {
         transition={{ duration: 0.7, delay: 0.05 }}
         className="text-heading mt-3 max-w-3xl"
       >
-        A track record of <span className="text-gradient">shipping & leading.</span>
+        Academic &amp; <span className="text-gradient">hackathon journey.</span>
       </motion.h2>
 
       <div ref={ref} className="relative pb-20 mt-8">

@@ -18,11 +18,6 @@ export const SubmissionCard: FC<SubmissionCardProps> = ({ row }) => (
         </a>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        {row.budget && (
-          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs text-neutral-300">
-            {row.budget}
-          </span>
-        )}
         <time
           dateTime={row.created_at}
           className="whitespace-nowrap text-xs text-neutral-500"

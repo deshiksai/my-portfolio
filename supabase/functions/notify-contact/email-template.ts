@@ -2,7 +2,6 @@ export interface Submission {
   id: string;
   name: string;
   email: string;
-  budget: string | null;
   message: string;
   created_at: string;
   ip_address: string | null;
@@ -112,7 +111,7 @@ ${
   );
 
 export const buildAlertSubject = (s: Submission): string =>
-  `New enquiry from ${s.name}${s.budget ? ` · ${s.budget}` : ""}`;
+  `New enquiry from ${s.name}`;
 
 export const buildAlertText = (s: Submission): string =>
   [
@@ -120,7 +119,6 @@ export const buildAlertText = (s: Submission): string =>
     "",
     `Name:    ${s.name}`,
     `Email:   ${s.email}`,
-    `Budget:  ${s.budget ?? "Not specified"}`,
     `Sent:    ${new Date(s.created_at).toUTCString()}`,
     "",
     "Message:",
@@ -142,7 +140,6 @@ export const buildAlertHtml = (s: Submission, adminUrl?: string): string =>
         <tr><td style="padding:20px 28px 0;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;">
             ${detailRow("From", `<a href="mailto:${encodeURIComponent(s.email)}" style="color:#ea4884;text-decoration:none;">${escapeHtml(s.email)}</a>`)}
-            ${s.budget ? detailRow("Budget", escapeHtml(s.budget)) : ""}
             ${detailRow("Received", escapeHtml(new Date(s.created_at).toUTCString()))}
           </table>
         </td></tr>

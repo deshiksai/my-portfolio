@@ -40,7 +40,7 @@ export default function AppleIcon() {
             letterSpacing: -4,
           }}
         >
-          H
+          D
         </div>
       </div>
     ),

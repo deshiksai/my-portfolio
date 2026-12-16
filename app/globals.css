@@ -158,11 +158,11 @@ body {
 }
 
 .glass {
-  @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+  @apply relative overflow-hidden rounded-2xl border border-white/10 bg-[#07091c]/88 backdrop-blur-2xl;
 }
 
 .glass-strong {
-  @apply relative overflow-hidden rounded-3xl border border-white/15 bg-white/[0.04] backdrop-blur-2xl;
+  @apply relative overflow-hidden rounded-3xl border border-white/15 bg-[#07091c]/92 backdrop-blur-2xl;
 }
 
 .gradient-border {

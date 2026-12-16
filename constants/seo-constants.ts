@@ -2,7 +2,7 @@ import { HERO_LOCATION, HERO_NAME, HERO_ROLE } from "./hero-constants";
 import { CONTACT_EMAIL, MY_SOCIALS } from "./social-constants";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.hasnainirfan.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"
 ).replace(/\/$/, "");
 
 export const absoluteUrl = (path: string) =>
@@ -13,12 +13,12 @@ export const SITE_NAME = `${HERO_NAME} | ${HERO_ROLE}`;
 export const SITE_TITLE = `${HERO_NAME} | ${HERO_ROLE}`;
 
 export const SITE_DESCRIPTION =
-  "Senior Software Engineer with 5+ years building scalable web and mobile products in React, Next.js and Node.js. Open to freelance and contract work.";
+  "Deshik Sai — 3rd-year B.Tech CSE student at SRIT, Anantapur, learning Machine Learning and aspiring to be an AI/ML & GenAI engineer. Open to internships.";
 
 export const SITE_TAGLINE =
-  "Scalable web & mobile products built with React, Next.js and Node.js.";
+  "B.Tech CSE student learning Machine Learning, Python, and AI/ML foundations.";
 
-export const OG_IMAGE = "/og.jpg";
+export const OG_IMAGE = "/opengraph-image";
 export const OG_IMAGE_ALT = `${HERO_NAME}, ${HERO_ROLE} portfolio`;
 export const OG_LOCALE = "en_US";
 
@@ -36,26 +36,25 @@ export const GOOGLE_SITE_VERIFICATION =
 
 export const SITE_KEYWORDS = [
   HERO_NAME,
-  "Software Engineer",
-  "Senior Software Engineer",
-  "Full Stack Developer",
-  "Next.js Developer",
-  "React Developer",
-  "React Native Developer",
-  "Node.js Developer",
-  "Frontend Developer",
-  "Web Developer Portfolio",
-  "Freelance Developer",
-  "Hire Software Engineer",
+  "AI/ML Engineer",
+  "Generative AI",
+  "Machine Learning",
+  "B.Tech CSE",
+  "SRIT",
+  "Srinivasa Ramanujan Institute of Technology",
+  "Python",
+  "NumPy",
+  "pandas",
+  "Scikit-learn",
   HERO_LOCATION,
-  "Pakistan",
-  "Remote Developer",
+  "India",
+  "Portfolio",
 ];
 
-export const HOME_TITLE = `${HERO_NAME} | ${HERO_ROLE} & Next.js Developer`;
+export const HOME_TITLE = `${HERO_NAME} | ${HERO_ROLE}`;
 
 export const HOME_DESCRIPTION =
-  "Senior Software Engineer in Karachi building scalable web, mobile and API products with React, Next.js and Node.js. Open to freelance and contract work.";
+  "Portfolio of Deshik Sai, a 3rd-year B.Tech CSE student in Anantapur, Andhra Pradesh learning Machine Learning and seeking AI/ML internships.";
 
 export const ADMIN_TITLE = "Contact submissions";
 
@@ -71,34 +70,28 @@ export const SITE_SECTIONS = [
   {
     name: "Home",
     hash: "#home",
-    description: `${HERO_NAME}, ${HERO_ROLE} building scalable web and mobile products.`,
+    description: `${HERO_NAME}, ${HERO_ROLE} and B.Tech CSE student learning Machine Learning.`,
   },
   {
     name: "About",
     hash: "#about",
-    description: `Background, stack and working style of ${HERO_NAME}, a ${HERO_ROLE} based in ${HERO_LOCATION}.`,
-  },
-  {
-    name: "Services",
-    hash: "#services",
-    description:
-      "Web applications, cross-platform mobile apps, APIs and technical consulting for startups and product teams.",
+    description: `Background, education at SRIT, and skills of ${HERO_NAME} in ${HERO_LOCATION}.`,
   },
   {
     name: "Work",
     hash: "#work",
     description:
-      "Selected projects and case studies built with React, Next.js, React Native and Node.js.",
+      "Projects and learning work in Python, NumPy, pandas, Scikit-learn, and HTML/JavaScript.",
   },
   {
-    name: "Testimonials",
-    hash: "#testimonials",
-    description: `What clients and teammates say about working with ${HERO_NAME}.`,
+    name: "Journey",
+    hash: "#experience",
+    description: `Education at Srinivasa Ramanujan Institute of Technology and hackathon achievement of ${HERO_NAME}.`,
   },
   {
     name: "Contact",
     hash: "#contact",
-    description: `Get in touch with ${HERO_NAME} about freelance, contract or full-time work.`,
+    description: `Get in touch with ${HERO_NAME} regarding AI/ML internships and collaborations.`,
   },
 ] as const;
 

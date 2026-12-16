@@ -180,7 +180,7 @@ the only email templates in this project:
 | To | What it says |
 | --- | --- |
 | **The visitor** | A short acknowledgement: their message arrived, you read them yourself, expect a reply within a business day. Includes a copy of what they wrote. |
-| **You** | The lead (name, email, budget, message, timestamp) with `Reply-To` set to the visitor, so replying answers them. |
+| **You** | The lead (name, email, message, timestamp) with `Reply-To` set to the visitor, so replying answers them. |
 
 The acknowledgement is sent first, and its failure is caught separately. A typo
 in the visitor's address must not stop the lead reaching you.

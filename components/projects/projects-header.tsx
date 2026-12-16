@@ -5,11 +5,11 @@ import { padIndex } from "@/helpers/format-helpers";
 export const ProjectsHeader: FC<{ total: number }> = ({ total }) => (
   <div className="c-space pt-24 md:pt-32">
     <SectionHeader
-      eyebrow={`Selected Work · ${padIndex(total)}`}
+      eyebrow={`Projects · ${padIndex(total)}`}
       title={
         <>
-          Projects that{" "}
-          <span className="text-gradient">shipped &amp; scaled.</span>
+          Projects &amp;{" "}
+          <span className="text-gradient">learning work.</span>
         </>
       }
       hint={["Scroll", "Pinned"]}

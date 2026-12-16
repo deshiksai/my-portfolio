@@ -11,11 +11,10 @@ const halo = `radial-gradient(circle at 50% 50%, ${THEME.base}1f 0%, transparent
 export const GlobePoster: FC = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-    style={{ backgroundColor: THEME.core }}
+    className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-transparent"
   >
     <div
-      className="absolute left-1/2 top-1/2 aspect-square w-[150vw] max-w-[880px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+      className="absolute left-1/2 top-1/2 aspect-square w-[120vw] max-w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80"
       style={{ backgroundImage: `${orb}, ${flare}` }}
     />
     <div className="absolute inset-0" style={{ backgroundImage: halo }} />

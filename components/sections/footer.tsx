@@ -4,6 +4,7 @@ import { useRef, type FC } from "react";
 import { motion, useInView } from "motion/react";
 import {
   CONTACT_EMAIL,
+  HERO_MONOGRAM,
   HERO_NAME,
   MY_SOCIALS,
 } from "@/constants/portfolio-constants";
@@ -35,12 +36,12 @@ export const Footer: FC = () => {
         <div>
           <div className="flex items-center gap-2 text-base font-semibold tracking-tight text-white">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-royal to-coral text-white text-sm font-black">
-              H
+              {HERO_MONOGRAM}
             </span>
             <span>{HERO_NAME}</span>
           </div>
           <p className="mt-3 text-sm text-neutral-400 max-w-sm">
-            Building scalable web & mobile products with care. Reach out at{" "}
+            B.Tech CSE student learning Machine Learning &amp; AI. Reach out at{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="text-white hover:text-coral transition-colors"
@@ -64,16 +65,29 @@ export const Footer: FC = () => {
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
                 className="h-10 w-10 rounded-full border border-white/10 bg-white/[0.04] flex items-center justify-center hover:bg-white/[0.1] hover:border-white/30 transition-colors"
               >
-                <img src={social.icon} alt="" loading="lazy" decoding="async" className="w-4 h-4" />
+                <img
+                  src={social.icon}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-4 h-4"
+                />
               </motion.a>
             ))}
           </div>
-          <div className="flex gap-3 text-sm text-neutral-500">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-neutral-500">
             <span>
               © {new Date().getFullYear()} {HERO_NAME}
             </span>
             <span>·</span>
-            <span>All rights reserved.</span>
+            <a
+              href="https://github.com/HasnainIrfan/3d-portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-neutral-300 transition-colors"
+            >
+              Template by Hasnain Irfan (MIT)
+            </a>
           </div>
         </div>
       </motion.div>
@@ -84,7 +98,7 @@ export const Footer: FC = () => {
         transition={{ duration: 0.8, delay: 0.5 }}
         className="mt-16 text-center text-[20vw] md:text-[14rem] font-black leading-none text-white/[0.03] select-none"
       >
-        HASNAIN
+        DESHIK
       </motion.p>
     </footer>
   );

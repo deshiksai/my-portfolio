@@ -1,15 +1,19 @@
 "use client";
 
 import { type FC } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { type ProjectDetailsProps } from "@/types/portfolio-types";
 
 export const ProjectDetails: FC<ProjectDetailsProps> = ({
   title,
+  category,
   description,
   subDescription,
+  image,
   tags,
   href,
+  accent,
   closeModal,
 }) => {
   return (
@@ -27,20 +31,32 @@ export const ProjectDetails: FC<ProjectDetailsProps> = ({
         <button
           onClick={closeModal}
           aria-label="Close"
-          className="absolute z-10 p-2 rounded-full top-4 right-4 bg-white/10 hover:bg-white/20 transition-colors"
+          className="absolute z-10 p-2 rounded-full top-4 right-4 bg-black/50 hover:bg-black/70 border border-white/15 backdrop-blur-md transition-colors"
         >
           <img src="/assets/close.svg" className="w-5 h-5" alt="" />
         </button>
-        <div className="relative h-48 md:h-56 bg-gradient-to-br from-storm to-indigo overflow-hidden rounded-t-3xl">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(122,87,219,0.4),transparent_55%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_60%,rgba(234,72,132,0.3),transparent_55%)]" />
-          <div className="relative h-full w-full flex items-center justify-center">
-            <span className="text-7xl md:text-8xl font-black text-white/10">
-              {title.slice(0, 1)}
-            </span>
-          </div>
+        <div className="relative h-56 md:h-72 bg-midnight overflow-hidden rounded-t-3xl border-b border-white/10">
+          <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-30`} />
+          {image ? (
+            <Image
+              src={image}
+              alt={`${title} visual diagram`}
+              fill
+              sizes="(min-width: 768px) 672px, 100vw"
+              className="object-contain p-2"
+            />
+          ) : (
+            <div className="relative h-full w-full flex items-center justify-center">
+              <span className="text-7xl md:text-8xl font-black text-white/10">
+                {title.slice(0, 1)}
+              </span>
+            </div>
+          )}
         </div>
         <div className="p-6 md:p-8">
+          <p className="mb-2 text-[10px] uppercase tracking-[0.35em] text-neutral-400">
+            {category}
+          </p>
           <h5 className="mb-2 text-2xl md:text-3xl font-bold text-white">
             {title}
           </h5>

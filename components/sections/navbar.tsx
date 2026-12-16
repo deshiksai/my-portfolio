@@ -26,11 +26,11 @@ export const Navbar: FC = () => {
       }`}
     >
       <div className="c-space">
-        <div className="flex items-center justify-between py-3">
+        <div className="flex items-center justify-between py-3.5">
           <NavBrand />
 
-          <nav className="hidden sm:flex">
-            <ul className="nav-ul">
+          <nav className="hidden md:flex">
+            <ul className="relative z-20 flex items-center gap-1 rounded-full border border-white/10 bg-midnight/75 p-1.5 shadow-lg shadow-black/30 backdrop-blur-xl">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.href}
@@ -41,14 +41,21 @@ export const Navbar: FC = () => {
             </ul>
           </nav>
 
-          <div className="hidden items-center sm:flex">
+          <div className="hidden items-center gap-4 sm:flex">
+            <div className="hidden items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-neutral-300 lg:flex">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 rounded-full bg-mint animate-ping opacity-75" />
+                <span className="relative h-2 w-2 rounded-full bg-mint" />
+              </span>
+              <span>Open to internships</span>
+            </div>
             <HireMeButton />
           </div>
 
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className="flex cursor-pointer text-neutral-300 hover:text-white sm:hidden"
+            className="flex cursor-pointer text-neutral-300 hover:text-white md:hidden"
             aria-label="Toggle menu"
             aria-expanded={isOpen}
           >

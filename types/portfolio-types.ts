@@ -1,4 +1,4 @@
-import { type CSSProperties, type HTMLAttributes, type RefObject } from "react";
+import { type HTMLAttributes } from "react";
 
 export interface ProjectTag {
   id: number;
@@ -30,21 +30,6 @@ export interface Experience {
   job: string;
   date: string;
   contents: string[];
-}
-
-export interface Review {
-  name: string;
-  role: string;
-  body: string;
-  accent: string;
-}
-
-export interface Service {
-  id: number;
-  title: string;
-  description: string;
-  icon: string;
-  bullets: string[];
 }
 
 export interface Stat {

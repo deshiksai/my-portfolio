@@ -13,7 +13,6 @@ create table if not exists public.contact_submissions (
   id          uuid primary key default gen_random_uuid(),
   name        text not null,
   email       text not null,
-  budget      text,
   message     text not null,
   source      text default 'portfolio',
   user_agent  text,
@@ -40,7 +39,6 @@ begin
         char_length(name)    between 1 and 120
         and char_length(email)   between 3 and 200
         and char_length(message) between 1 and 5000
-        and (budget is null or char_length(budget) <= 100)
         and (user_agent is null or char_length(user_agent) <= 500)
       );
   end if;
@@ -246,7 +244,8 @@ revoke all on function public.create_admin_user(text, text) from public, anon, a
 -- #      select public.revoke_admin('admin@test.com');                        #
 -- ############################################################################
 
-select public.create_admin_user('Admin@gmail.com', 'Admin@inUS2');
+-- Replace with your own email and a strong password before running in Supabase:
+-- select public.create_admin_user('you@example.com', 'your-strong-password');
 
 
 -- Useful later:

@@ -11,7 +11,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 interface Body {
   name?: string;
   email?: string;
-  budget?: string;
   message?: string;
 }
 
@@ -25,7 +24,6 @@ export async function POST(req: Request) {
 
   const name = body.name?.trim() ?? "";
   const email = body.email?.trim() ?? "";
-  const budget = body.budget?.trim() ?? "";
   const message = body.message?.trim() ?? "";
 
   if (!name || !email || !message) {
@@ -70,7 +68,6 @@ export async function POST(req: Request) {
     .insert({
       name,
       email,
-      budget: budget || null,
       message,
       user_agent: userAgent,
       ip_address: ip,

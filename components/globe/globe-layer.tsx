@@ -11,8 +11,7 @@ const ThemedGlobe = dynamic(
 );
 
 export const GlobeLayer: FC = () => {
-  // Stage 1: the hero canvas claims the first idle slot, the backdrop the next.
-  const isInteractive = useDeferred3D(1);
+  const isInteractive = useDeferred3D(0);
 
   return isInteractive ? <ThemedGlobe /> : <GlobePoster />;
 };

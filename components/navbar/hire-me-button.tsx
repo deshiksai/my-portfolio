@@ -16,12 +16,12 @@ export const HireMeButton: FC<HireMeButtonProps> = ({ onClick, full }) => {
     <a
       href="#contact"
       onClick={handleClick}
-      className={`group relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-4 pr-1.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/30 ${
+      className={`group relative inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-primary shadow-lg shadow-white/10 transition-all hover:bg-neutral-100 ${
         full ? "w-full justify-between" : ""
       }`}
     >
       <span>Hire Me</span>
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-primary transition-transform duration-300 group-hover:translate-x-0.5">
+      <span className="transition-transform duration-300 group-hover:translate-x-0.5">
         <ArrowIcon />
       </span>
     </a>

@@ -3,41 +3,64 @@
 import { type FC } from "react";
 import { motion } from "motion/react";
 import { Marquee } from "@/components/portfolio/marquee";
-import { MARQUEE, SKILL_CHIP_CLASS } from "@/constants/about-constants";
 import { SKILL_CHIPS } from "@/constants/skills-constants";
 
-const Chip: FC<{ skill: string }> = ({ skill }) => (
-  <span className={SKILL_CHIP_CLASS}>{skill}</span>
-);
-
 export const SkillsMarquee: FC = () => (
-  <div className="mt-16">
+  <div className="mt-24">
     <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-      className="mb-6 flex items-center justify-between"
+      transition={{ duration: 0.7 }}
+      className="mb-10 max-w-2xl"
     >
-      <p className="text-eyebrow">My Toolkit</p>
-      <div className="ml-6 h-px flex-1 bg-gradient-to-r from-white/15 via-white/5 to-transparent" />
+      <p className="text-eyebrow mb-3">— My Toolkit</p>
+      <h3 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+        Skills &amp; <span className="text-gradient">learning stack.</span>
+      </h3>
+      <p className="mt-3 text-sm leading-relaxed text-neutral-300/85 md:text-base">
+        Core languages, Python data basics, and developer tools I use across
+        my coursework and projects.
+      </p>
     </motion.div>
 
-    <div className="relative overflow-hidden">
-      <Marquee className={MARQUEE.forward} pauseOnHover>
+    <div className="relative overflow-hidden border-y border-white/10 py-6 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <Marquee className="[--duration:34s] [--gap:1.5rem]" pauseOnHover>
         {SKILL_CHIPS.map((skill) => (
-          <Chip key={skill} skill={skill} />
+          <span
+            key={skill}
+            className="inline-flex items-center gap-6 whitespace-nowrap text-2xl font-bold tracking-tight text-white/95 transition-colors hover:text-coral md:text-4xl"
+          >
+            <span>{skill}</span>
+            <span className="text-lavender/60" aria-hidden>
+              ·
+            </span>
+          </span>
         ))}
       </Marquee>
 
-      <Marquee reverse className={MARQUEE.reverse} pauseOnHover>
+      <Marquee
+        reverse
+        className="mt-4 [--duration:40s] [--gap:1.5rem]"
+        pauseOnHover
+      >
         {[...SKILL_CHIPS].reverse().map((skill) => (
-          <Chip key={`reverse-${skill}`} skill={skill} />
+          <span
+            key={`stroke-${skill}`}
+            className="inline-flex items-center gap-6 whitespace-nowrap text-2xl font-bold tracking-tight text-transparent transition-all hover:text-white md:text-4xl"
+            style={{ WebkitTextStroke: "1px rgba(255,255,255,0.4)" }}
+          >
+            <span>{skill}</span>
+            <span
+              className="text-aqua/55"
+              style={{ WebkitTextStroke: "0px" }}
+              aria-hidden
+            >
+              ·
+            </span>
+          </span>
         ))}
       </Marquee>
-
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-primary to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-primary to-transparent" />
     </div>
   </div>
 );

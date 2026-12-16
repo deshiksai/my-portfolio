@@ -19,19 +19,19 @@ export const GLOBE = {
   fitFraction: 0.2,
   falloff: 4,
   glow: 1.35,
-  introDuration: 1.8,
+  introDuration: 1.6,
 
   travelStiffness: 5,
 
   compactDrop: -0.15,
   compactScale: 0.82,
 
-  idleSpin: 0.075,
-  scrollYaw: 0.00006,
+  idleSpin: 0.08,
+  scrollYaw: 0.00008,
   yawStiffness: 3.5,
-  baseTilt: -0.22,
-  pointerTiltX: 0.12,
-  pointerTiltY: 0.16,
+  baseTilt: -0.2,
+  pointerTiltX: 0.14,
+  pointerTiltY: 0.18,
 
   hoverRadius: 1.45,
   hoverBulge: 0.4,
@@ -56,27 +56,20 @@ const CAMERA_VIEW_HALF_HEIGHT = Math.tan((75 / 2) * (Math.PI / 180)) * 5;
 export const CAMERA_DISTANCE =
   CAMERA_VIEW_HALF_HEIGHT / Math.tan((CAMERA_FOV / 2) * (Math.PI / 180));
 
-const DIP = { x: 0, y: -0.66, scale: 1.06, presence: 1 } as const;
-
 export const SECTION_KEYS: SectionKey[] = [
-  { id: "home", at: 0.5, x: -0.46, y: -0.58, scale: 1.0, presence: 0 },
+  { id: "home", at: 0.5, x: 0.14, y: 0.24, scale: 0.82, presence: 1 },
 
-  { id: "about", at: 0.5, x: -0.47, y: -0.32, scale: 1.1, presence: 1 },
-  { id: "about", at: 1, ...DIP },
+  { id: "about", at: 0.28, x: -0.02, y: 0.18, scale: 0.96, presence: 1 },
+  { id: "about", at: 0.78, x: 0.08, y: 0.08, scale: 1.24, presence: 1 },
 
-  { id: "services", at: 0.5, x: 0.47, y: -0.3, scale: 1.0, presence: 1 },
-  { id: "services", at: 1, ...DIP },
+  { id: "work", at: 0.5, x: 0.20, y: -0.01, scale: 2.15, presence: 1 },
 
-  { id: "work", at: 0.5, x: -0.46, y: -0.34, scale: 1.14, presence: 1 },
-  { id: "work", at: 1, ...DIP },
+  { id: "experience", at: 0.5, x: 0.36, y: 0.34, scale: 0.72, presence: 1 },
 
-  { id: "testimonials", at: 0.5, x: 0.46, y: -0.31, scale: 1.02, presence: 1 },
-  { id: "testimonials", at: 1, ...DIP },
-
-  { id: "contact", at: 0.5, x: -0.47, y: -0.33, scale: 1.1, presence: 1 },
+  { id: "contact", at: 0.5, x: 0.0, y: 0.06, scale: 1.05, presence: 1 },
 ];
 
-export const TAIL_KEY: GlobeKey = { x: 0.3, y: -0.44, scale: 1.2, presence: 1 };
+export const TAIL_KEY: GlobeKey = { x: 0.0, y: 0.06, scale: 1.05, presence: 1 };
 
 export const ORBITS: readonly Orbit[] = [
   { axis: [0.2, 1, 0.15], speed: 0.95, phase: 2.85, dir: 1, radius: 1.9 },

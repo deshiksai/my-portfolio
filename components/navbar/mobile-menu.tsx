@@ -20,7 +20,7 @@ export const MobileMenu: FC<MobileMenuProps> = ({ open, active, onClose }) => (
         animate={{ opacity: 1, height: "auto" }}
         exit={{ opacity: 0, height: 0 }}
         transition={{ duration: 0.3 }}
-        className="block overflow-hidden border-t border-white/10 bg-primary/90 text-center backdrop-blur-xl sm:hidden"
+        className="block overflow-hidden border-t border-white/10 bg-primary/90 text-center backdrop-blur-xl md:hidden"
       >
         <nav className="py-5">
           <ul className="nav-ul">

@@ -10,11 +10,23 @@ import { type ProjectPreviewProps } from "@/types/project-types";
 const BADGE =
   "rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[10px] uppercase tracking-[0.3em] backdrop-blur-md";
 
+const PROJECT_ALT: Record<string, string> = {
+  "Smart Local Work":
+    "Concept diagram showing local workers matched to business short-term jobs using cosine similarity, weighted scoring, and a ranked list",
+  "Data Cleaning with NumPy and Pandas":
+    "Before-and-after dataset table showing messy raw records cleaned with NumPy and pandas for model training",
+  "Student Score Predictor":
+    "Study hours versus predicted score scatter chart with a linear regression line",
+  "Bits vs. Qubits":
+    "Comparison graphic of classical bits 0 and 1 next to a quantum qubit Bloch sphere",
+};
+
 export const ProjectPreview: FC<ProjectPreviewProps> = ({
   project,
   index,
   total,
   showPreview,
+  onOpen,
 }) => {
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
@@ -38,6 +50,8 @@ export const ProjectPreview: FC<ProjectPreviewProps> = ({
     pointerY.set(0.5);
   };
 
+  const altText = PROJECT_ALT[project.title] ?? `${project.title} preview`;
+
   return (
     <div className="order-1 lg:order-2 lg:col-span-7">
       <div style={{ perspective: "1400px" }} className="relative">
@@ -60,12 +74,13 @@ export const ProjectPreview: FC<ProjectPreviewProps> = ({
           {project.image ? (
             <Image
               src={project.image}
-              alt={`${project.title} homepage`}
+              alt={altText}
               fill
               sizes="(min-width: 1024px) 58vw, 100vw"
-              className="pointer-events-none select-none object-cover object-top"
+              className="pointer-events-none select-none object-contain p-1"
             />
           ) : (
+            project.href &&
             showPreview && (
               <iframe
                 src={project.href}
@@ -109,16 +124,28 @@ export const ProjectPreview: FC<ProjectPreviewProps> = ({
             </span>
           </div>
 
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ transform: "translateZ(80px)" }}
-            className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/50 px-4 py-2 text-xs text-white backdrop-blur-md hover:border-white/40"
-          >
-            <span>Open Site</span>
-            <span aria-hidden>↗</span>
-          </a>
+          {project.href ? (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ transform: "translateZ(80px)" }}
+              className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/50 px-4 py-2 text-xs text-white backdrop-blur-md hover:border-white/40"
+            >
+              <span>Open Site</span>
+              <span aria-hidden>↗</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpen}
+              style={{ transform: "translateZ(80px)" }}
+              className="absolute bottom-5 right-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-black/50 px-4 py-2 text-xs text-white backdrop-blur-md transition-colors hover:border-white/40 hover:bg-black/70"
+            >
+              <span>Case study</span>
+              <span aria-hidden>↗</span>
+            </button>
+          )}
 
           <div
             style={{ transform: "translateZ(50px)" }}

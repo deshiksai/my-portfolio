@@ -13,7 +13,6 @@ import { revealProps } from "@/animations/scroll-animations";
 import { SPRING_SOFT, swapLabel } from "@/animations/ui-animations";
 import { useContactForm } from "@/hooks/use-contact-form";
 import { Alert } from "@/components/portfolio/alert";
-import { BudgetField } from "./budget-field";
 import { FloatingField } from "./floating-field";
 
 export const ContactForm: FC = () => {
@@ -54,9 +53,9 @@ export const ContactForm: FC = () => {
 
         <div className="relative mb-7 flex items-end justify-between gap-6">
           <div>
-            <p className="text-eyebrow">Place an order</p>
+            <p className="text-eyebrow">Contact</p>
             <h3 className="mt-1 text-xl font-bold md:text-2xl">
-              Tell me about your project
+              Send a message
             </h3>
           </div>
           <div className="flex items-center gap-3">
@@ -96,14 +95,9 @@ export const ContactForm: FC = () => {
             />
           </div>
 
-          <BudgetField
-            value={formData.budget}
-            onChange={(value) => update("budget", value)}
-          />
-
           <FloatingField
             id="message"
-            label="What are you building?"
+            label="Your message"
             value={formData.message}
             onChange={(value) => update("message", value)}
             required

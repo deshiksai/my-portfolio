@@ -21,21 +21,23 @@ export const NavLink: FC<NavLinkProps> = ({
   };
 
   return (
-    <li className="nav-li relative">
+    <li className="relative max-md:w-full">
       <a
         href={href}
         onClick={handleClick}
         aria-current={active ? "page" : undefined}
-        className={`nav-link relative ${active ? "text-white" : ""}`}
+        className={`relative block rounded-full px-4 py-1.5 text-sm transition-colors ${
+          active ? "text-white" : "text-neutral-400 hover:text-white"
+        }`}
       >
-        {label}
         {active && (
           <motion.span
             layoutId="active-nav"
             transition={SPRING_SNAPPY}
-            className="absolute -bottom-1 left-0 right-0 mx-auto h-px w-6 bg-gradient-to-r from-coral to-lavender"
+            className="absolute inset-0 -z-10 rounded-full border border-white/15 bg-white/[0.12]"
           />
         )}
+        <span className="relative z-10">{label}</span>
       </a>
     </li>
   );

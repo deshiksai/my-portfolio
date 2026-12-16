@@ -19,13 +19,14 @@ export const AboutStatCard: FC<Stat & { index: number }> = ({
       initial="hidden"
       animate={inView ? "visible" : "hidden"}
       variants={fadeInUp}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-      className="glass gradient-border p-6 md:p-7"
+      transition={{ duration: 0.6, delay: index * 0.08, ease: "easeOut" }}
+      whileHover={{ y: -4 }}
+      className="group px-5 py-6 transition-colors md:px-8"
     >
-      <p className="text-4xl font-extrabold text-gradient md:text-5xl">
+      <p className="text-3xl font-extrabold tracking-tight text-white transition-colors group-hover:text-gradient sm:text-4xl md:text-5xl">
         {value}
       </p>
-      <p className="mt-2 text-sm text-neutral-400 md:text-base">{label}</p>
+      <p className="mt-2 text-xs text-neutral-300/80 md:text-sm">{label}</p>
     </motion.div>
   );
 };

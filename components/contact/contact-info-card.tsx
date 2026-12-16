@@ -30,13 +30,11 @@ export const ContactInfoCard: FC<ContactInfoCardProps> = ({
     </>
   );
 
-  const className = "glass gradient-border flex items-center gap-4 p-4";
+  const className =
+    "glass gradient-border group flex items-center gap-4 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.06]";
 
   return href ? (
-    <a
-      href={href}
-      className={`${className} group transition-colors hover:bg-white/[0.06]`}
-    >
+    <a href={href} className={className}>
       {body}
     </a>
   ) : (

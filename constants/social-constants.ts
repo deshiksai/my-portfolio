@@ -2,15 +2,15 @@ import { type SocialLink } from "@/types/portfolio-types";
 
 export const MY_SOCIALS: SocialLink[] = [
   {
-    name: "Linkedin",
-    href: "https://www.linkedin.com/in/hasnain-irfan-4488a723a/",
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/deshik-sai-08626331b",
     icon: "/assets/socials/linkedIn.svg",
   },
   {
     name: "GitHub",
-    href: "https://github.com/hasnainirfan",
+    href: "https://github.com/deshiksai",
     icon: "/assets/socials/github.svg",
   },
 ];
 
-export const CONTACT_EMAIL = "hasnainirfandeveloper@gmail.com";
+export const CONTACT_EMAIL = "deshiksai55@gmail.com";

@@ -5,7 +5,6 @@ export interface ContactSubmission {
   id: string;
   name: string;
   email: string;
-  budget: string | null;
   message: string;
   user_agent: string | null;
   ip_address: string | null;
